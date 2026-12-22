@@ -1,0 +1,12 @@
+[
+  {"id":"VH-101","year":2023,"make":"Hyundai","model":"Kona SEL","price":22500,"mileage":27000,"mpg":32,"body":"SUV","cargo_cuft":19.2,"tags":["Compact footprint","Driver assistance","City-friendly"],"accent":"#e3d9c7","glyph":"K"},
+  {"id":"VH-102","year":2022,"make":"Kia","model":"Niro Hybrid LXS","price":24300,"mileage":31000,"mpg":49,"body":"SUV","cargo_cuft":22.8,"tags":["Hybrid","Excellent fuel economy","Practical cabin"],"accent":"#d5e0d8","glyph":"N"},
+  {"id":"VH-103","year":2022,"make":"Ford","model":"Escape Hybrid SE","price":24800,"mileage":34000,"mpg":39,"body":"SUV","cargo_cuft":34.4,"tags":["Hybrid","Roomy cargo area","Commuter-friendly"],"accent":"#d7e3ee","glyph":"E"},
+  {"id":"VH-104","year":2021,"make":"Toyota","model":"RAV4 XLE","price":26800,"mileage":42000,"mpg":30,"body":"SUV","cargo_cuft":37.6,"tags":["Versatile cargo area","Driver assistance","All-rounder"],"accent":"#e1ded6","glyph":"R"},
+  {"id":"VH-105","year":2022,"make":"Honda","model":"CR-V EX","price":28100,"mileage":33000,"mpg":30,"body":"SUV","cargo_cuft":39.2,"tags":["Spacious interior","Driver assistance","Practical"],"accent":"#dae5e6","glyph":"C"},
+  {"id":"VH-106","year":2023,"make":"Nissan","model":"Rogue SV","price":25200,"mileage":28000,"mpg":32,"body":"SUV","cargo_cuft":36.5,"tags":["Family-friendly","Spacious cargo","Modern features"],"accent":"#e3d9d3","glyph":"R"},
+  {"id":"VH-107","year":2022,"make":"Toyota","model":"Corolla LE","price":20900,"mileage":25000,"mpg":35,"body":"Sedan","cargo_cuft":13.1,"tags":["Fuel efficient","Affordable","Commuter-friendly"],"accent":"#dededc","glyph":"C"},
+  {"id":"VH-108","year":2023,"make":"Honda","model":"Civic Sport","price":23450,"mileage":21000,"mpg":33,"body":"Sedan","cargo_cuft":14.8,"tags":["Sporty styling","Daily commuter","Driver assistance"],"accent":"#d9e0e6","glyph":"C"},
+  {"id":"VH-109","year":2022,"make":"Toyota","model":"Prius LE","price":24600,"mileage":37000,"mpg":52,"body":"Hatchback","cargo_cuft":27.4,"tags":["Hybrid","Excellent fuel economy","Practical"],"accent":"#d5e3d6","glyph":"P"},
+  {"id":"VH-110","year":2023,"make":"Subaru","model":"Crosstrek Premium","price":25600,"mileage":26000,"mpg":29,"body":"SUV","cargo_cuft":20.8,"tags":["All-wheel drive","Compact crossover","Adventurous"],"accent":"#dfd9d1","glyph":"X"}
+]

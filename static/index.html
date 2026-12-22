@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMatch Lab — A better way to decide</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AutoMatch Lab homepage"><span class="brand-mark"><span class="brand-inner">◆</span></span><span>automatch<span class="brand-light">/lab</span></span></a>
+      <div class="top-right"><span class="prototype-tag"><span class="live-dot"></span> EXPLAINABLE AI PROTOTYPE</span><span class="avatar">A</span></div>
+    </header>
+    <div class="banner"><span class="banner-icon">ⓘ</span> Independent engineering prototype · All vehicles, prices, and specs are synthetic examples · Not affiliated with Carvana</div>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> CAR-BUYING, WITH MORE CLARITY</div>
+          <h1>Find your fit.<br/><em>Know the trade-offs.</em></h1>
+          <p>Tell us what matters. We’ll narrow the options, calculate the costs, and show our work—so you can choose with confidence.</p>
+        </div>
+        <div class="hero-decoration" aria-hidden="true"><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><span class="hero-spark s1">✳</span><span class="hero-spark s2">✳</span><div class="hero-stat"><span>ENGINEERED FOR</span><strong>Clarity <i>↗</i></strong></div></div>
+      </section>
+      <div class="workspace">
+        <aside class="filters-panel">
+          <div class="section-title"><span class="number-label">01</span><div><h2>Your priorities</h2><p>Set your non-negotiables.</p></div></div>
+          <form id="searchForm">
+            <div class="field"><label for="price">Maximum vehicle price <span id="priceLabel" class="field-value">$26,000</span></label><input id="price" type="range" min="15000" max="40000" step="500" value="26000"/><div class="range-ends"><span>$15k</span><span>$40k</span></div></div>
+            <div class="field"><label for="body">Body style</label><select id="body"><option>SUV</option><option>Any</option><option>Sedan</option><option>Hatchback</option></select></div>
+            <div class="field"><label for="mpg">Minimum fuel economy <span class="small-muted">(mpg)</span></label><input id="mpg" type="number" min="0" max="80" value="28" /></div>
+            <div class="field"><label>What matters most?</label><div class="segmented" id="priorityGroup"><button type="button" class="priority selected" data-value="fuel">Fuel savings</button><button type="button" class="priority" data-value="space">More space</button><button type="button" class="priority" data-value="value">Lower price</button></div></div>
+            <div class="form-divider"><span>FINANCING ASSUMPTIONS</span></div>
+            <div class="field-inline"><div class="field"><label for="down">Down payment</label><div class="input-prefix"><span>$</span><input id="down" type="number" min="0" max="100000" step="250" value="3000" /></div></div><div class="field"><label for="apr">Sample APR</label><div class="input-suffix"><input id="apr" type="number" min="0" max="36" step="0.1" value="7.5" /><span>%</span></div></div></div>
+            <div class="field"><label for="months">Loan term</label><select id="months"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option></select></div>
+            <div class="field"><label for="notes">Anything else we should know?</label><textarea id="notes" rows="3" maxlength="600">I commute 35 miles daily and want affordable monthly payments.</textarea></div>
+            <button class="submit" id="analyze" type="submit"><span id="btnText">Explore my matches</span><span>↗</span></button>
+          </form>
+          <p class="field-footnote">Illustrative payments only. Excludes taxes, fees, and insurance. No lending decisions.</p>
+        </aside>
+        <section class="results-panel">
+          <div class="results-top"><div class="section-title"><span class="number-label alt">02</span><div><h2>Your recommendation space</h2><p>A clear breakdown of every match.</p></div></div><div class="mode-wrap" id="modeTag"><span class="mode-tag mode-preview">● Preview mode</span></div></div>
+          <div class="tabs" role="tablist"><button class="tab active" id="tabResults" type="button" data-tab="results">Recommendations</button><button class="tab" id="tabEngineering" type="button" data-tab="engineering">Behind the build <span class="tab-icon">⌘</span></button></div>
+          <div id="resultsView">
+            <div class="agent-card"><div class="agent-card-header"><span class="agent-icon">✳</span><span>THE RECOMMENDATION</span><span class="tiny-pill" id="agentLabel">Rule-based preview</span></div><p id="explanation">Find vehicles that match your needs and understand the trade-offs.</p><div id="error" class="error" hidden></div></div>
+            <div class="match-header"><h3 id="matchCount">Your top matches</h3><span>DETERMINISTIC FIT SCORE <span class="info-char" title="An explainable heuristic, not an AI confidence percentage">ⓘ</span></span></div>
+            <div id="cards" class="cards"><div class="loading-placeholder">Preparing example inventory…</div></div>
+          </div>
+          <div id="engineeringView" hidden>
+            <div class="engineering-intro"><div class="label-caps">THE DESIGN PRINCIPLE</div><h3>Let AI reason. Let code calculate.</h3><p>The language model interprets intent and chooses tools. Deterministic Python enforces price and MPG filters, calculates payments, and ranks real data from the local fixture.</p></div>
+            <div class="arch-flow"><div class="arch-node"><strong>01</strong><span>Buyer intent</span><small>Structured preferences + notes</small></div><span class="arch-arrow">→</span><div class="arch-node main-node"><strong>02</strong><span>AI tool orchestration</span><small>Reasoning + tool choice</small></div><span class="arch-arrow">→</span><div class="arch-node"><strong>03</strong><span>Trusted Python tools</span><small>Search · Payment · Compare</small></div></div>
+            <div class="trace-head"><h3>Tool execution trace</h3><span id="traceCount">No AI tool calls yet</span></div><div id="trace" class="trace-list">Run the app with an API key to see a real model tool-calling trace. Preview mode computes matches without a model.</div>
+            <div class="trace-head"><h3>Developer prompt</h3><button id="copyPrompt" type="button" class="tiny-action">Copy prompt</button></div><pre id="promptText" class="prompt-box">Loading developer instructions…</pre>
+            <p class="engineering-foot">In AI mode: OpenAI Responses API → function calls → validated tool execution → result-aware explanation. In preview mode: deterministic matching only.</p>
+          </div>
+          <footer>Built to make trade-offs transparent. <span>AutoMatch Lab • Engineering prototype</span></footer>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
